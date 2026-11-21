@@ -1,0 +1,5 @@
+width,height,filter,kernel,threads,time_ms,mp_s 
+512,512,gaussian,7,1,17.254,15.1932
+512,512,gaussian,7,2,8.509,30.8079
+512,512,gaussian,7,4,4.508,58.1508
+512,512,gaussian,7,8,4.62,56.7411

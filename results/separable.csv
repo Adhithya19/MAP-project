@@ -1,0 +1,4 @@
+width,height,filter,kernel,threads,time_ms,mp_s 
+512,512,separable,3,8,2.18,120.25
+512,512,separable,7,8,2.002,130.941
+512,512,separable,15,8,4.523,57.958

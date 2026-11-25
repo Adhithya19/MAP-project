@@ -1,9 +1,9 @@
 width,height,filter,kernel,schedule,threads,time_ms,mp_s 
-512,512,gaussian,7,static,1,17.049,15.3759
-512,512,gaussian,7,dynamic,1,18.401,14.2462
-512,512,gaussian,7,static,2,10.081,26.0038
-512,512,gaussian,7,dynamic,2,10.534,24.8855
-512,512,gaussian,7,static,4,7.528,34.8225
-512,512,gaussian,7,dynamic,4,6.008,43.6325
-512,512,gaussian,7,static,8,5.507,47.602
-512,512,gaussian,7,dynamic,8,5.998,43.7052
+512,512,gaussian,7,static,1,24.226,10.8208
+512,512,gaussian,7,dynamic,1,22.565,11.6173
+512,512,gaussian,7,static,2,11.928,21.9772
+512,512,gaussian,7,dynamic,2,13.417,19.5382
+512,512,gaussian,7,static,4,7.531,34.8087
+512,512,gaussian,7,dynamic,4,10.761,24.3606
+512,512,gaussian,7,static,8,8.530,30.7320
+512,512,gaussian,7,dynamic,8,5.903,44.4086

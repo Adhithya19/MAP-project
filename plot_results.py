@@ -13,13 +13,14 @@ def read_csv(file):
 
 # 1. Image size vs MP/s
 df = read_csv("results/image_size.csv")
+image_size_mp = df["width"] * df["height"] / 1e6
 
 plt.figure()
-plt.plot(df["width"], df["mp_s"], marker="o")
-plt.xlabel("Image Size (pixels)")
+plt.plot(image_size_mp, df["mp_s"], marker="o")
+plt.xlabel("Image Size (MP)")
 plt.ylabel("Throughput (MP/s)")
 plt.title("Sequential Convolution: Image Size vs Throughput")
-plt.xticks(df["width"])
+plt.xticks(image_size_mp)
 plt.grid(True)
 plt.tight_layout()
 plt.savefig("charts/image_size_vs_mps.png", dpi=300)
@@ -29,13 +30,22 @@ plt.close()
 # 2. Kernel size vs MP/s
 df = read_csv("results/sequential.csv")
 g = df[df["filter"] == "gaussian"]
+vectorized = read_csv("results/vectorized.csv")
+vectorized_kernels = vectorized[vectorized["threads"] == 8]
 
 plt.figure()
-plt.plot(g["kernel"], g["mp_s"], marker="o")
+plt.plot(g["kernel"], g["mp_s"], marker="o", label="Sequential")
+plt.plot(
+    vectorized_kernels["kernel"],
+    vectorized_kernels["mp_s"],
+    marker="o",
+    label="OpenMP + SIMD (8 threads)"
+)
 plt.xlabel("Kernel Size")
 plt.ylabel("Throughput (MP/s)")
-plt.title("Sequential Gaussian Convolution: Kernel Size vs Throughput")
+plt.title("Gaussian Convolution: Sequential vs OpenMP SIMD")
 plt.xticks(g["kernel"])
+plt.legend()
 plt.grid(True)
 plt.tight_layout()
 plt.savefig("charts/kernel_size_vs_mps.png", dpi=300)
@@ -44,6 +54,7 @@ plt.close()
 
 # 3. OpenMP static vs dynamic
 df = read_csv("results/openmp.csv")
+vectorized = read_csv("results/vectorized.csv")
 
 plt.figure()
 
@@ -56,9 +67,17 @@ for schedule in ["static", "dynamic"]:
         label=schedule.capitalize()
     )
 
+vectorized_7 = vectorized[vectorized["kernel"] == 7].sort_values("threads")
+plt.plot(
+    vectorized_7["threads"],
+    vectorized_7["mp_s"],
+    marker="o",
+    label="OpenMP + SIMD"
+)
+
 plt.xlabel("Threads")
 plt.ylabel("Throughput (MP/s)")
-plt.title("OpenMP Static vs Dynamic Scheduling")
+plt.title("OpenMP Scheduling and SIMD Throughput")
 plt.xticks([1, 2, 4, 8])
 plt.legend()
 plt.grid(True)
@@ -68,7 +87,11 @@ plt.close()
 
 
 # 4. Speedup vs threads
-baseline = 19.587
+seq = read_csv("results/sequential.csv")
+baseline = seq[
+    (seq["filter"] == "gaussian") &
+    (seq["kernel"] == 7)
+]["time_ms"].iloc[0]
 
 plt.figure()
 
@@ -80,6 +103,13 @@ for schedule in ["static", "dynamic"]:
         marker="o",
         label=f"OpenMP {schedule.capitalize()}"
     )
+
+plt.plot(
+    vectorized_7["threads"],
+    baseline / vectorized_7["time_ms"],
+    marker="o",
+    label="OpenMP + SIMD"
+)
 
 p = read_csv("results/pthreads.csv")
 
@@ -121,6 +151,7 @@ seq = read_csv("results/sequential.csv")
 omp = read_csv("results/openmp.csv")
 pth = read_csv("results/pthreads.csv")
 sep = read_csv("results/separable.csv")
+vectorized = read_csv("results/vectorized.csv")
 
 seq7 = seq[
     (seq["filter"] == "gaussian") &
@@ -140,11 +171,16 @@ omp_dynamic = omp[
 pth8 = pth[pth["threads"] == 8]["mp_s"].iloc[0]
 
 sep7 = sep[sep["kernel"] == 7]["mp_s"].iloc[0]
+vectorized8 = vectorized[
+    (vectorized["kernel"] == 7) &
+    (vectorized["threads"] == 8)
+]["mp_s"].iloc[0]
 
 methods = [
     "Sequential",
     "OpenMP Static",
     "OpenMP Dynamic",
+    "OpenMP + SIMD",
     "Pthreads",
     "Separable"
 ]
@@ -153,6 +189,7 @@ values = [
     seq7,
     omp_static,
     omp_dynamic,
+    vectorized8,
     pth8,
     sep7
 ]

@@ -4,7 +4,10 @@
 #include <cmath>
 #include <chrono>
 #include <algorithm>
+#include <exception>
+#include <emmintrin.h>
 #include <omp.h>
+#include <stdexcept>
 using namespace std;
 
 struct Image
@@ -13,25 +16,31 @@ struct Image
     vector<unsigned char> data;
 };
 
-Image readPGM(string f)
+Image readPGM(const string &f)
 {
     ifstream in(f, ios::binary);
-    string m;
+    string magic;
     int w, h, maxv;
-    in >> m >> w >> h >> maxv;
+    if (!(in >> magic >> w >> h >> maxv) || magic != "P5" || maxv != 255)
+        throw runtime_error("Unable to read an 8-bit P5 PGM image: " + f);
     in.get();
 
     Image img{w, h, vector<unsigned char>(w * h)};
-    in.read((char *)img.data.data(), w * h);
+    if (!in.read(reinterpret_cast<char *>(img.data.data()), img.data.size()))
+        throw runtime_error("PGM image data is incomplete: " + f);
     return img;
 }
 
-void writePGM(string f, const Image &img)
+void writePGM(const string &f, const Image &img)
 {
     ofstream out(f, ios::binary);
+    if (!out)
+        throw runtime_error("Unable to write output image: " + f);
     out << "P5\n"
         << img.w << " " << img.h << "\n255\n";
-    out.write((char *)img.data.data(), img.data.size());
+    out.write(reinterpret_cast<const char *>(img.data.data()), img.data.size());
+    if (!out)
+        throw runtime_error("Failed while writing output image: " + f);
 }
 
 vector<float> gaussianKernel(int k, float sigma = 1.0f)
@@ -56,38 +65,48 @@ vector<float> gaussianKernel(int k, float sigma = 1.0f)
 void convolutionVectorized(const Image &src, Image &dst,
                            const vector<float> &kernel, int k)
 {
-
     int r = k / 2;
+    vector<float> img(src.data.size());
 
-    // Float image gives compiler clean SIMD data
-    vector<float> img(src.w * src.h);
-
-#pragma omp parallel for
-    for (int i = 0; i < src.w * src.h; i++)
+#pragma omp parallel for schedule(static)
+    for (int i = 0; i < static_cast<int>(src.data.size()); i++)
         img[i] = src.data[i];
 
 #pragma omp parallel for schedule(static)
     for (int y = r; y < src.h - r; y++)
     {
-
-        for (int x = r; x < src.w - r; x++)
+        int x = r;
+        for (; x + 3 < src.w - r; x += 4)
         {
-
-            float sum = 0;
-
+            __m128 sums = _mm_setzero_ps();
             for (int ky = 0; ky < k; ky++)
             {
-
-                const float *a =
-                    &img[(y + ky - r) * src.w + x - r];
-
-                const float *b =
-                    &kernel[ky * k];
-
-// SIMD inner loop
-#pragma omp simd reduction(+ : sum)
+                int row = (y + ky - r) * src.w + x - r;
+                int kernelRow = ky * k;
                 for (int kx = 0; kx < k; kx++)
-                    sum += a[kx] * b[kx];
+                {
+                    __m128 pixels = _mm_loadu_ps(&img[row + kx]);
+                    __m128 weight = _mm_set1_ps(kernel[kernelRow + kx]);
+                    sums = _mm_add_ps(sums, _mm_mul_ps(pixels, weight));
+                }
+            }
+
+            float results[4];
+            _mm_storeu_ps(results, sums);
+            for (int lane = 0; lane < 4; lane++)
+                dst.data[y * src.w + x + lane] =
+                    (unsigned char)min(max((int)round(results[lane]), 0), 255);
+        }
+
+        for (; x < src.w - r; x++)
+        {
+            float sum = 0;
+            for (int ky = 0; ky < k; ky++)
+            {
+                int row = (y + ky - r) * src.w + x - r;
+                int kernelRow = ky * k;
+                for (int kx = 0; kx < k; kx++)
+                    sum += img[row + kx] * kernel[kernelRow + kx];
             }
 
             dst.data[y * src.w + x] =
@@ -126,37 +145,68 @@ void convolutionVectorized(const Image &src, Image &dst,
 
 int main(int argc, char **argv)
 {
-
     if (argc < 4)
     {
         cout << "Usage: convolution_vectorized.exe <image> gaussian <kernel>\n";
         return 1;
     }
 
-    Image src = readPGM(argv[1]);
-    int k = stoi(argv[3]);
+    if (string(argv[2]) != "gaussian")
+    {
+        cerr << "Only the gaussian filter is supported.\n";
+        return 1;
+    }
 
-    Image dst{src.w, src.h,
-              vector<unsigned char>(src.w * src.h)};
+    int k;
+    try
+    {
+        k = stoi(argv[3]);
+    }
+    catch (const exception &)
+    {
+        cerr << "Kernel size must be an odd integer.\n";
+        return 1;
+    }
 
-    vector<float> kernel = gaussianKernel(k);
+    if (k < 1 || k % 2 == 0)
+    {
+        cerr << "Kernel size must be a positive odd integer.\n";
+        return 1;
+    }
 
-    auto start = chrono::high_resolution_clock::now();
+    try
+    {
+        Image src = readPGM(argv[1]);
+        Image dst{src.w, src.h, vector<unsigned char>(src.w * src.h)};
+        vector<float> kernel = gaussianKernel(k);
 
-    convolutionVectorized(src, dst, kernel, k);
+        auto start = chrono::high_resolution_clock::now();
+        convolutionVectorized(src, dst, kernel, k);
+        auto end = chrono::high_resolution_clock::now();
 
-    auto end = chrono::high_resolution_clock::now();
+        double ms = chrono::duration<double, milli>(end - start).count();
+        double mp = (static_cast<double>(src.w) * src.h) / (ms * 1000.0);
 
-    double ms = chrono::duration<double, milli>(end - start).count();
+        if (argc > 4 && string(argv[4]) == "csv")
+        {
+            cout << src.w << "," << src.h << ",gaussian," << k << ","
+                 << omp_get_max_threads() << "," << ms << "," << mp << "\n";
+        }
+        else
+        {
+            cout << "\nImage      : " << src.w << " x " << src.h;
+            cout << "\nFilter     : Gaussian";
+            cout << "\nKernel     : " << k << " x " << k;
+            cout << "\nThreads    : " << omp_get_max_threads();
+            cout << "\nTime       : " << ms << " ms";
+            cout << "\nThroughput : " << mp << " MP/s\n";
+        }
 
-    double mp = (src.w * src.h) / (ms * 1000.0);
-
-    cout << "\nImage      : " << src.w << " x " << src.h;
-    cout << "\nFilter     : Gaussian";
-    cout << "\nKernel     : " << k << " x " << k;
-    cout << "\nThreads    : " << omp_get_max_threads();
-    cout << "\nTime       : " << ms << " ms";
-    cout << "\nThroughput : " << mp << " MP/s\n";
-
-    writePGM("output_vectorized.pgm", dst);
+        writePGM("output_vectorized.pgm", dst);
+    }
+    catch (const exception &e)
+    {
+        cerr << e.what() << "\n";
+        return 1;
+    }
 }

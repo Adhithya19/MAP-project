@@ -72,7 +72,7 @@ vector<float> gaussianKernel(int k)
 
 void convolution(const Image &src, Image &dst,
                  const vector<float> &kernel, int k,
-                 string schedule)
+                 string schedule, bool absoluteResponse = false)
 {
     int r = k / 2;
 
@@ -101,6 +101,9 @@ void convolution(const Image &src, Image &dst,
                     }
                 }
 
+                if (absoluteResponse)
+                    sum = abs(sum);
+
                 dst.data[y * src.w + x] =
                     (unsigned char)clamp(
                         (int)round(sum), 0, 255);
@@ -128,6 +131,9 @@ void convolution(const Image &src, Image &dst,
                                kernel[(ky + r) * k + (kx + r)];
                     }
                 }
+
+                if (absoluteResponse)
+                    sum = abs(sum);
 
                 dst.data[y * src.w + x] =
                     (unsigned char)clamp(
@@ -165,10 +171,7 @@ int main(int argc, char *argv[])
             -2, 0, 2,
             -1, 0, 1};
 
-        convolution(src, dst, kernel, 3, schedule);
-
-        for (auto &v : dst.data)
-            v = abs((int)v);
+        convolution(src, dst, kernel, 3, schedule, true);
     }
     else
     {
@@ -201,7 +204,8 @@ int main(int argc, char *argv[])
         cout << "Throughput : " << throughput << " MP/s\n";
     }
 
-    writePGM("output_omp.pgm", dst);
+    if (argc <= 5 || string(argv[5]) != "csv")
+        writePGM("output_omp.pgm", dst);
 
     return 0;
 }

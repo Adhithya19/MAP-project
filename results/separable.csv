@@ -1,4 +1,5 @@
-width,height,filter,kernel,threads,time_ms,mp_s 
-512,512,separable,3,8,3.262,80.3630
-512,512,separable,7,8,3.380,77.5574
-512,512,separable,15,8,4.806,54.5452
+width,height,filter,kernel,threads,time_ms,mp_s,stddev_ms,stddev_mp_s,runs
+1000,1000,gaussian,3,8,5.812800,172.034132,0.260322,7.844738,5
+1000,1000,gaussian,7,8,7.778600,128.557838,0.516890,8.316318,5
+1000,1000,gaussian,15,8,11.920200,83.891210,0.752285,5.232638,5
+4000,4000,gaussian,3,8,84.111000,190.224822,3.693026,8.202384,5

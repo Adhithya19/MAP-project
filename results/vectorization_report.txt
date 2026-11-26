@@ -189,10 +189,10 @@ convolution_vectorized.cpp:73:14: note: create runtime check for data references
 convolution_vectorized.cpp:73:14: note: created 1 versioning for alias checks.
 convolution_vectorized.cpp:73:14: note: loop versioned for vectorization because of possible aliasing
 convolution_vectorized.cpp:73:14: note: loop peeled for vectorization to enhance alignment
-convolution_vectorized.cpp:73:14: note: created vectp.308_70
-convolution_vectorized.cpp:73:14: note: niters for prolog loop: MIN_EXPR <-((unsigned int) vectp.308_70 >> 2) & 3, niters.307_69>
+convolution_vectorized.cpp:73:14: note: created vectp.312_70
+convolution_vectorized.cpp:73:14: note: niters for prolog loop: MIN_EXPR <-((unsigned int) vectp.312_70 >> 2) & 3, niters.311_69>
 
-loop at convolution_vectorized.cpp:73: if (ivtmp_93 < prolog_loop_niters.309_71)
+loop at convolution_vectorized.cpp:73: if (ivtmp_93 < prolog_loop_niters.313_71)
 
 Setting upper bound of nb iterations for prologue loop to 14
 convolution_vectorized.cpp:73:14: note: === vect_update_inits_of_dr ===
@@ -220,8 +220,8 @@ convolution_vectorized.cpp:73:14: note: ------>vectorizing statement: _21 = *_30
 convolution_vectorized.cpp:73:14: note: transform statement.
 convolution_vectorized.cpp:73:14: note: transform load. ncopies = 1
 convolution_vectorized.cpp:73:14: note: create vector_type-pointer variable to type: const vector(16) unsigned char  vectorizing a pointer ref: *(const value_type &) _25 + (sizetype) (tt.32_2 + _14)
-convolution_vectorized.cpp:73:14: note: created vectp.315_122
-convolution_vectorized.cpp:73:14: note: add new stmt: vect__21.316_126 = MEM[(const value_type &)vectp.314_124];
+convolution_vectorized.cpp:73:14: note: created vectp.319_122
+convolution_vectorized.cpp:73:14: note: add new stmt: vect__21.320_126 = MEM[(const value_type &)vectp.318_124];
 convolution_vectorized.cpp:73:14: note: ------>vectorizing statement: _22 = (float) _21;
 
 convolution_vectorized.cpp:73:14: note: multiple-types.
@@ -235,12 +235,12 @@ convolution_vectorized.cpp:73:14: note: vect_is_simple_use: operand _21
 convolution_vectorized.cpp:73:14: note: def_stmt: _21 = *_30;
 convolution_vectorized.cpp:73:14: note: type of def: internal
 convolution_vectorized.cpp:73:14: note:   def_stmt =  _21 = *_30;
-convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.318_127 = [vec_unpack_lo_expr] vect__21.316_126;
-convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.318_128 = [vec_unpack_hi_expr] vect__21.316_126;
-convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.317_129 = [vec_unpack_float_lo_expr] vect__22.318_127;
-convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.317_130 = [vec_unpack_float_hi_expr] vect__22.318_127;
-convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.317_131 = [vec_unpack_float_lo_expr] vect__22.318_128;
-convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.317_132 = [vec_unpack_float_hi_expr] vect__22.318_128;
+convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.322_127 = [vec_unpack_lo_expr] vect__21.320_126;
+convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.322_128 = [vec_unpack_hi_expr] vect__21.320_126;
+convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.321_129 = [vec_unpack_float_lo_expr] vect__22.322_127;
+convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.321_130 = [vec_unpack_float_hi_expr] vect__22.322_127;
+convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.321_131 = [vec_unpack_float_lo_expr] vect__22.322_128;
+convolution_vectorized.cpp:73:14: note: add new stmt: vect__22.321_132 = [vec_unpack_float_hi_expr] vect__22.322_128;
 convolution_vectorized.cpp:73:14: note: ------>vectorizing statement: *_32 = _22;
 
 convolution_vectorized.cpp:73:14: note: multiple-types.
@@ -255,33 +255,33 @@ convolution_vectorized.cpp:73:14: note: def_stmt: _22 = (float) _21;
 convolution_vectorized.cpp:73:14: note: type of def: internal
 convolution_vectorized.cpp:73:14: note:   def_stmt =  _22 = (float) _21;
 convolution_vectorized.cpp:73:14: note: create vector_type-pointer variable to type: vector(4) float  vectorizing a pointer ref: *(value_type &) pretmp_50 + (sizetype) ((unsigned int) (tt.32_2 + _14) * 4)
-convolution_vectorized.cpp:73:14: note: created vectp.320_133
-convolution_vectorized.cpp:73:14: note: add new stmt: MEM[(value_type &)vectp.319_136] = vect__22.317_129;
-convolution_vectorized.cpp:73:14: note: vect_is_simple_use: operand vect__22.317_129
-convolution_vectorized.cpp:73:14: note: def_stmt: vect__22.317_129 = [vec_unpack_float_lo_expr] vect__22.318_127;
+convolution_vectorized.cpp:73:14: note: created vectp.324_133
+convolution_vectorized.cpp:73:14: note: add new stmt: MEM[(value_type &)vectp.323_136] = vect__22.321_129;
+convolution_vectorized.cpp:73:14: note: vect_is_simple_use: operand vect__22.321_129
+convolution_vectorized.cpp:73:14: note: def_stmt: vect__22.321_129 = [vec_unpack_float_lo_expr] vect__22.322_127;
 convolution_vectorized.cpp:73:14: note: type of def: internal
-convolution_vectorized.cpp:73:14: note: add new stmt: vectp.319_139 = vectp.319_136 + 16;
-convolution_vectorized.cpp:73:14: note: add new stmt: MEM[(value_type &)vectp.319_139] = vect__22.317_130;
-convolution_vectorized.cpp:73:14: note: vect_is_simple_use: operand vect__22.317_130
-convolution_vectorized.cpp:73:14: note: def_stmt: vect__22.317_130 = [vec_unpack_float_hi_expr] vect__22.318_127;
+convolution_vectorized.cpp:73:14: note: add new stmt: vectp.323_139 = vectp.323_136 + 16;
+convolution_vectorized.cpp:73:14: note: add new stmt: MEM[(value_type &)vectp.323_139] = vect__22.321_130;
+convolution_vectorized.cpp:73:14: note: vect_is_simple_use: operand vect__22.321_130
+convolution_vectorized.cpp:73:14: note: def_stmt: vect__22.321_130 = [vec_unpack_float_hi_expr] vect__22.322_127;
 convolution_vectorized.cpp:73:14: note: type of def: internal
-convolution_vectorized.cpp:73:14: note: add new stmt: vectp.319_141 = vectp.319_139 + 16;
-convolution_vectorized.cpp:73:14: note: add new stmt: MEM[(value_type &)vectp.319_141] = vect__22.317_131;
-convolution_vectorized.cpp:73:14: note: vect_is_simple_use: operand vect__22.317_131
-convolution_vectorized.cpp:73:14: note: def_stmt: vect__22.317_131 = [vec_unpack_float_lo_expr] vect__22.318_128;
+convolution_vectorized.cpp:73:14: note: add new stmt: vectp.323_141 = vectp.323_139 + 16;
+convolution_vectorized.cpp:73:14: note: add new stmt: MEM[(value_type &)vectp.323_141] = vect__22.321_131;
+convolution_vectorized.cpp:73:14: note: vect_is_simple_use: operand vect__22.321_131
+convolution_vectorized.cpp:73:14: note: def_stmt: vect__22.321_131 = [vec_unpack_float_lo_expr] vect__22.322_128;
 convolution_vectorized.cpp:73:14: note: type of def: internal
-convolution_vectorized.cpp:73:14: note: add new stmt: vectp.319_143 = vectp.319_141 + 16;
-convolution_vectorized.cpp:73:14: note: add new stmt: MEM[(value_type &)vectp.319_143] = vect__22.317_132;
+convolution_vectorized.cpp:73:14: note: add new stmt: vectp.323_143 = vectp.323_141 + 16;
+convolution_vectorized.cpp:73:14: note: add new stmt: MEM[(value_type &)vectp.323_143] = vect__22.321_132;
 convolution_vectorized.cpp:73:14: note: ------>vectorizing statement: i_24 = i_3 + 1;
 
-convolution_vectorized.cpp:73:14: note: ------>vectorizing statement: vectp.314_125 = vectp.314_124 + 16;
+convolution_vectorized.cpp:73:14: note: ------>vectorizing statement: vectp.318_125 = vectp.318_124 + 16;
 
-convolution_vectorized.cpp:73:14: note: ------>vectorizing statement: vectp.319_137 = vectp.319_143 + 16;
+convolution_vectorized.cpp:73:14: note: ------>vectorizing statement: vectp.323_137 = vectp.323_143 + 16;
 
 convolution_vectorized.cpp:73:14: note: ------>vectorizing statement: if (_16 > i_24)
 
 
-loop at convolution_vectorized.cpp:73: if (ivtmp_146 < bnd.311_95)
+loop at convolution_vectorized.cpp:73: if (ivtmp_146 < bnd.315_95)
 
 convolution_vectorized.cpp:73:14: note: LOOP VECTORIZED
 
@@ -479,15 +479,15 @@ convolution_vectorized.cpp:73:16: note: === vect_analyze_data_refs ===
 convolution_vectorized.cpp:73:16: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:73:16: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:73:16: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:73:16: note: not vectorized: no vectype for stmt: vect__21.316_126 = MEM[(const value_type &)vectp.314_124];
+convolution_vectorized.cpp:73:16: note: not vectorized: no vectype for stmt: vect__21.320_126 = MEM[(const value_type &)vectp.318_124];
  scalar_type: const vector(16) unsigned char
-convolution_vectorized.cpp:73:16: note: not vectorized: no vectype for stmt: MEM[(value_type &)vectp.319_136] = vect__22.317_129;
+convolution_vectorized.cpp:73:16: note: not vectorized: no vectype for stmt: MEM[(value_type &)vectp.323_136] = vect__22.321_129;
  scalar_type: vector(4) float
-convolution_vectorized.cpp:73:16: note: not vectorized: no vectype for stmt: MEM[(value_type &)vectp.319_139] = vect__22.317_130;
+convolution_vectorized.cpp:73:16: note: not vectorized: no vectype for stmt: MEM[(value_type &)vectp.323_139] = vect__22.321_130;
  scalar_type: vector(4) float
-convolution_vectorized.cpp:73:16: note: not vectorized: no vectype for stmt: MEM[(value_type &)vectp.319_141] = vect__22.317_131;
+convolution_vectorized.cpp:73:16: note: not vectorized: no vectype for stmt: MEM[(value_type &)vectp.323_141] = vect__22.321_131;
  scalar_type: vector(4) float
-convolution_vectorized.cpp:73:16: note: not vectorized: no vectype for stmt: MEM[(value_type &)vectp.319_143] = vect__22.317_132;
+convolution_vectorized.cpp:73:16: note: not vectorized: no vectype for stmt: MEM[(value_type &)vectp.323_143] = vect__22.321_132;
  scalar_type: vector(4) float
 convolution_vectorized.cpp:73:16: note: === vect_analyze_data_ref_accesses ===
 convolution_vectorized.cpp:73:16: note: not vectorized: no grouped stores in basic block.
@@ -1032,14 +1032,14 @@ c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.tcc:217:2: note: ==
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: === vect_analyze_data_refs ===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: got vectype for stmt: MEM[(char * *)this_1(D)] = _18;
 vector(4) unsigned int
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: got vectype for stmt: __dnew.50_19 = __dnew;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: got vectype for stmt: __dnew.54_19 = __dnew;
 vector(4) unsigned int
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: got vectype for stmt: MEM[(size_type *)this_1(D) + 8B] = __dnew.50_19;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: got vectype for stmt: MEM[(size_type *)this_1(D) + 8B] = __dnew.54_19;
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: === vect_analyze_data_ref_accesses ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: not consecutive access __dnew.50_19 = __dnew;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: not consecutive access __dnew.54_19 = __dnew;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: not consecutive access MEM[(char * *)this_1(D)] = _18;
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: not consecutive access MEM[(size_type *)this_1(D) + 8B] = __dnew.50_19;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: not consecutive access MEM[(size_type *)this_1(D) + 8B] = __dnew.54_19;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: not vectorized: no grouped stores in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:160:9: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:297:2: note: === vect_analyze_data_refs ===
@@ -1062,9 +1062,9 @@ c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\char_traits.h:288:2: note: ===ve
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\char_traits.h:288:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\char_traits.h:290:66: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: got vectype for stmt: __dnew.50_22 = __dnew;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: got vectype for stmt: __dnew.54_22 = __dnew;
 vector(4) unsigned int
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: got vectype for stmt: MEM[(size_type *)this_1(D) + 4B] = __dnew.50_22;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: got vectype for stmt: MEM[(size_type *)this_1(D) + 4B] = __dnew.54_22;
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: got vectype for stmt: _23 = MEM[(char * *)this_1(D)];
 vector(4) unsigned int
@@ -1072,9 +1072,9 @@ c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: got
 vector(16) char
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: === vect_analyze_data_ref_accesses ===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: not consecutive access MEM[(char_type &)_24] = 0;
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: not consecutive access __dnew.50_22 = __dnew;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: not consecutive access __dnew.54_22 = __dnew;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: not consecutive access _23 = MEM[(char * *)this_1(D)];
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: not consecutive access MEM[(size_type *)this_1(D) + 4B] = __dnew.50_22;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: not consecutive access MEM[(size_type *)this_1(D) + 4B] = __dnew.54_22;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: not vectorized: no grouped stores in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:456:77: note: ===vect_slp_analyze_bb===
 
@@ -1084,14 +1084,14 @@ convolution_vectorized.cpp:60:5: note: === vect_analyze_loop_form ===
 convolution_vectorized.cpp:60:5: note: === get_loop_niters ===
 convolution_vectorized.cpp:60:5: note: Symbolic number of iterations is (((unsigned int) prephitmp_115 - (unsigned int) (prephitmp_113 + 4)) /[ex] 4 & 1073741823) + 1
 convolution_vectorized.cpp:60:5: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:60:5: note: got vectype for stmt: _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note: got vectype for stmt: _41 = *SR.281_91;
 vector(4) float
-convolution_vectorized.cpp:60:5: note: got vectype for stmt: *SR.277_91 = _42;
+convolution_vectorized.cpp:60:5: note: got vectype for stmt: *SR.281_91 = _42;
 vector(4) float
 convolution_vectorized.cpp:60:5: note: === vect_analyze_scalar_cycles ===
 convolution_vectorized.cpp:60:5: note: Analyze phi: .MEM_89 = PHI <.MEM_86(20), .MEM_43(23)>
 
-convolution_vectorized.cpp:60:5: note: Analyze phi: SR.277_91 = PHI <prephitmp_113(20), _46(23)>
+convolution_vectorized.cpp:60:5: note: Analyze phi: SR.281_91 = PHI <prephitmp_113(20), _46(23)>
 
 convolution_vectorized.cpp:60:5: note: Access function of PHI: {prephitmp_113, +, 4}_3
 convolution_vectorized.cpp:60:5: note: step: 4,  init: prephitmp_113
@@ -1100,38 +1100,38 @@ convolution_vectorized.cpp:60:5: note: === vect_pattern_recog ===
 convolution_vectorized.cpp:60:5: note: === vect_analyze_data_ref_accesses ===
 convolution_vectorized.cpp:60:5: note: === vect_mark_stmts_to_be_vectorized ===
 convolution_vectorized.cpp:60:5: note: init: phi relevant? .MEM_89 = PHI <.MEM_86(20), .MEM_43(23)>
-convolution_vectorized.cpp:60:5: note: init: phi relevant? SR.277_91 = PHI <prephitmp_113(20), _46(23)>
-convolution_vectorized.cpp:60:5: note: init: stmt relevant? _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note: init: phi relevant? SR.281_91 = PHI <prephitmp_113(20), _46(23)>
+convolution_vectorized.cpp:60:5: note: init: stmt relevant? _41 = *SR.281_91;
 convolution_vectorized.cpp:60:5: note: init: stmt relevant? _42 = _41 / sum_75;
-convolution_vectorized.cpp:60:5: note: init: stmt relevant? *SR.277_91 = _42;
+convolution_vectorized.cpp:60:5: note: init: stmt relevant? *SR.281_91 = _42;
 convolution_vectorized.cpp:60:5: note: vec_stmt_relevant_p: stmt has vdefs.
-convolution_vectorized.cpp:60:5: note: mark relevant 4, live 0: *SR.277_91 = _42;
-convolution_vectorized.cpp:60:5: note: init: stmt relevant? _46 = SR.277_91 + 4;
+convolution_vectorized.cpp:60:5: note: mark relevant 4, live 0: *SR.281_91 = _42;
+convolution_vectorized.cpp:60:5: note: init: stmt relevant? _46 = SR.281_91 + 4;
 convolution_vectorized.cpp:60:5: note: init: stmt relevant? if (_46 != prephitmp_115)
-convolution_vectorized.cpp:60:5: note: worklist: examine stmt: *SR.277_91 = _42;
+convolution_vectorized.cpp:60:5: note: worklist: examine stmt: *SR.281_91 = _42;
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand _42
 convolution_vectorized.cpp:60:5: note: def_stmt: _42 = _41 / sum_75;
 convolution_vectorized.cpp:60:5: note: type of def: internal
 convolution_vectorized.cpp:60:5: note: mark relevant 4, live 0: _42 = _41 / sum_75;
 convolution_vectorized.cpp:60:5: note: worklist: examine stmt: _42 = _41 / sum_75;
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand _41
-convolution_vectorized.cpp:60:5: note: def_stmt: _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note: def_stmt: _41 = *SR.281_91;
 convolution_vectorized.cpp:60:5: note: type of def: internal
-convolution_vectorized.cpp:60:5: note: mark relevant 4, live 0: _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note: mark relevant 4, live 0: _41 = *SR.281_91;
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand sum_75
 convolution_vectorized.cpp:60:5: note: def_stmt: sum_75 = PHI <sum_106(17), 0.0(10)>
 convolution_vectorized.cpp:60:5: note: type of def: external
 convolution_vectorized.cpp:60:5: note: def_stmt is out of loop.
-convolution_vectorized.cpp:60:5: note: worklist: examine stmt: _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note: worklist: examine stmt: _41 = *SR.281_91;
 convolution_vectorized.cpp:60:5: note: === vect_analyze_data_ref_dependences ===
 convolution_vectorized.cpp:60:5: note: dependence distance  = 0.
-convolution_vectorized.cpp:60:5: note: dependence distance == 0 between *SR.277_91 and *SR.277_91
+convolution_vectorized.cpp:60:5: note: dependence distance == 0 between *SR.281_91 and *SR.281_91
 convolution_vectorized.cpp:60:5: note: === vect_determine_vectorization_factor ===
 convolution_vectorized.cpp:60:5: note: ==> examining phi: .MEM_89 = PHI <.MEM_86(20), .MEM_43(23)>
 
-convolution_vectorized.cpp:60:5: note: ==> examining phi: SR.277_91 = PHI <prephitmp_113(20), _46(23)>
+convolution_vectorized.cpp:60:5: note: ==> examining phi: SR.281_91 = PHI <prephitmp_113(20), _46(23)>
 
-convolution_vectorized.cpp:60:5: note: ==> examining statement: _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note: ==> examining statement: _41 = *SR.281_91;
 
 convolution_vectorized.cpp:60:5: note: get vectype for scalar type:  float
 convolution_vectorized.cpp:60:5: note: vectype: vector(4) float
@@ -1143,12 +1143,12 @@ convolution_vectorized.cpp:60:5: note: vectype: vector(4) float
 convolution_vectorized.cpp:60:5: note: get vectype for scalar type:  float
 convolution_vectorized.cpp:60:5: note: vectype: vector(4) float
 convolution_vectorized.cpp:60:5: note: nunits = 4
-convolution_vectorized.cpp:60:5: note: ==> examining statement: *SR.277_91 = _42;
+convolution_vectorized.cpp:60:5: note: ==> examining statement: *SR.281_91 = _42;
 
 convolution_vectorized.cpp:60:5: note: get vectype for scalar type:  float
 convolution_vectorized.cpp:60:5: note: vectype: vector(4) float
 convolution_vectorized.cpp:60:5: note: nunits = 4
-convolution_vectorized.cpp:60:5: note: ==> examining statement: _46 = SR.277_91 + 4;
+convolution_vectorized.cpp:60:5: note: ==> examining statement: _46 = SR.281_91 + 4;
 
 convolution_vectorized.cpp:60:5: note: skip.
 convolution_vectorized.cpp:60:5: note: ==> examining statement: if (_46 != prephitmp_115)
@@ -1160,11 +1160,11 @@ convolution_vectorized.cpp:60:5: note: === vect_make_slp_decision ===
 convolution_vectorized.cpp:60:5: note: === vect_analyze_data_refs_alignment ===
 convolution_vectorized.cpp:60:5: note: dependence distance  = 0.
 convolution_vectorized.cpp:60:5: note: accesses have the same alignment.
-dependence distance modulo vf == 0 between *SR.277_91 and *SR.277_91
+dependence distance modulo vf == 0 between *SR.281_91 and *SR.281_91
 convolution_vectorized.cpp:60:5: note: vect_compute_data_ref_alignment:
-convolution_vectorized.cpp:60:5: note: can't force alignment of ref: *SR.277_91
+convolution_vectorized.cpp:60:5: note: can't force alignment of ref: *SR.281_91
 convolution_vectorized.cpp:60:5: note: vect_compute_data_ref_alignment:
-convolution_vectorized.cpp:60:5: note: can't force alignment of ref: *SR.277_91
+convolution_vectorized.cpp:60:5: note: can't force alignment of ref: *SR.281_91
 convolution_vectorized.cpp:60:5: note: === vect_prune_runtime_alias_test_list ===
 convolution_vectorized.cpp:60:5: note: === vect_enhance_data_refs_alignment ===
 convolution_vectorized.cpp:60:5: note: Unknown misalignment, is_packed = 0
@@ -1173,7 +1173,7 @@ convolution_vectorized.cpp:60:5: note: vect_can_advance_ivs_p:
 convolution_vectorized.cpp:60:5: note: Analyze phi: .MEM_89 = PHI <.MEM_86(20), .MEM_43(23)>
 
 convolution_vectorized.cpp:60:5: note: virtual phi. skip.
-convolution_vectorized.cpp:60:5: note: Analyze phi: SR.277_91 = PHI <prephitmp_113(20), _46(23)>
+convolution_vectorized.cpp:60:5: note: Analyze phi: SR.281_91 = PHI <prephitmp_113(20), _46(23)>
 
 convolution_vectorized.cpp:60:5: note: vect_model_load_cost: unaligned supported by hardware.
 convolution_vectorized.cpp:60:5: note: vect_get_data_access_cost: inside_cost = 2, outside_cost = 0.
@@ -1184,33 +1184,33 @@ convolution_vectorized.cpp:60:5: note: Peeling for alignment will be applied.
 convolution_vectorized.cpp:60:5: note: === vect_analyze_loop_operations ===
 convolution_vectorized.cpp:60:5: note: examining phi: .MEM_89 = PHI <.MEM_86(20), .MEM_43(23)>
 
-convolution_vectorized.cpp:60:5: note: examining phi: SR.277_91 = PHI <prephitmp_113(20), _46(23)>
+convolution_vectorized.cpp:60:5: note: examining phi: SR.281_91 = PHI <prephitmp_113(20), _46(23)>
 
-convolution_vectorized.cpp:60:5: note: ==> examining statement: _41 = *SR.277_91;
-convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand *SR.277_91
+convolution_vectorized.cpp:60:5: note: ==> examining statement: _41 = *SR.281_91;
+convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand *SR.281_91
 convolution_vectorized.cpp:60:5: note: not ssa-name.
 convolution_vectorized.cpp:60:5: note: use not simple.
-convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand *SR.277_91
+convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand *SR.281_91
 convolution_vectorized.cpp:60:5: note: not ssa-name.
 convolution_vectorized.cpp:60:5: note: use not simple.
 convolution_vectorized.cpp:60:5: note: vect_model_load_cost: aligned.
 convolution_vectorized.cpp:60:5: note: vect_model_load_cost: inside_cost = 1, prologue_cost = 0 .
 convolution_vectorized.cpp:60:5: note: ==> examining statement: _42 = _41 / sum_75;
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand _41
-convolution_vectorized.cpp:60:5: note: def_stmt: _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note: def_stmt: _41 = *SR.281_91;
 convolution_vectorized.cpp:60:5: note: type of def: internal
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand sum_75
 convolution_vectorized.cpp:60:5: note: def_stmt: sum_75 = PHI <sum_106(17), 0.0(10)>
 convolution_vectorized.cpp:60:5: note: type of def: external
 convolution_vectorized.cpp:60:5: note: === vectorizable_operation ===
 convolution_vectorized.cpp:60:5: note: vect_model_simple_cost: inside_cost = 1, prologue_cost = 1 .
-convolution_vectorized.cpp:60:5: note: ==> examining statement: *SR.277_91 = _42;
+convolution_vectorized.cpp:60:5: note: ==> examining statement: *SR.281_91 = _42;
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand _42
 convolution_vectorized.cpp:60:5: note: def_stmt: _42 = _41 / sum_75;
 convolution_vectorized.cpp:60:5: note: type of def: internal
 convolution_vectorized.cpp:60:5: note: vect_model_store_cost: aligned.
 convolution_vectorized.cpp:60:5: note: vect_model_store_cost: inside_cost = 1, prologue_cost = 0 .
-convolution_vectorized.cpp:60:5: note: ==> examining statement: _46 = SR.277_91 + 4;
+convolution_vectorized.cpp:60:5: note: ==> examining statement: _46 = SR.281_91 + 4;
 convolution_vectorized.cpp:60:5: note: irrelevant.
 convolution_vectorized.cpp:60:5: note: ==> examining statement: if (_46 != prephitmp_115)
 convolution_vectorized.cpp:60:5: note: irrelevant.
@@ -1233,16 +1233,16 @@ convolution_vectorized.cpp:60:5: note: vect_can_advance_ivs_p:
 convolution_vectorized.cpp:60:5: note: Analyze phi: .MEM_89 = PHI <.MEM_86(20), .MEM_43(23)>
 
 convolution_vectorized.cpp:60:5: note: virtual phi. skip.
-convolution_vectorized.cpp:60:5: note: Analyze phi: SR.277_91 = PHI <prephitmp_113(20), _46(23)>
+convolution_vectorized.cpp:60:5: note: Analyze phi: SR.281_91 = PHI <prephitmp_113(20), _46(23)>
 
 convolution_vectorized.cpp:60:5: note: loop vectorized
 convolution_vectorized.cpp:60:5: note: === vec_transform_loop ===
 convolution_vectorized.cpp:60:5: note: Profitability threshold is 4 loop iterations.
 convolution_vectorized.cpp:60:5: note: loop peeled for vectorization to enhance alignment
 convolution_vectorized.cpp:60:5: note: created prephitmp_113
-convolution_vectorized.cpp:60:5: note: niters for prolog loop: MIN_EXPR <-((unsigned int) prephitmp_113 >> 2) & 3, niters.380_95>
+convolution_vectorized.cpp:60:5: note: niters for prolog loop: MIN_EXPR <-((unsigned int) prephitmp_113 >> 2) & 3, niters.384_95>
 
-loop at convolution_vectorized.cpp:61: if (ivtmp_17 < prologue_after_cost_adjust.383_74)
+loop at convolution_vectorized.cpp:61: if (ivtmp_17 < prologue_after_cost_adjust.387_74)
 
 Setting upper bound of nb iterations for prologue loop to 3
 convolution_vectorized.cpp:60:5: note: === vect_update_inits_of_dr ===
@@ -1250,25 +1250,25 @@ convolution_vectorized.cpp:60:5: note: === vect_do_peeling_for_loop_bound ===
 convolution_vectorized.cpp:60:5: note: vect_update_ivs_after_vectorizer: phi: .MEM_89 = PHI <.MEM_73(39), .MEM_43(23)>
 
 convolution_vectorized.cpp:60:5: note: virtual phi. skip.
-convolution_vectorized.cpp:60:5: note: vect_update_ivs_after_vectorizer: phi: SR.277_91 = PHI <SR.277_61(39), _46(23)>
+convolution_vectorized.cpp:60:5: note: vect_update_ivs_after_vectorizer: phi: SR.281_91 = PHI <SR.281_61(39), _46(23)>
 
 Setting upper bound of nb iterations for epilogue loop to 2
 convolution_vectorized.cpp:60:5: note: ------>vectorizing phi: .MEM_89 = PHI <.MEM_73(43), .MEM_43(23)>
 
-convolution_vectorized.cpp:60:5: note: ------>vectorizing phi: SR.277_91 = PHI <SR.277_61(43), _46(23)>
+convolution_vectorized.cpp:60:5: note: ------>vectorizing phi: SR.281_91 = PHI <SR.281_61(43), _46(23)>
 
-convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: _41 = *SR.281_91;
 
 convolution_vectorized.cpp:60:5: note: transform statement.
 convolution_vectorized.cpp:60:5: note: transform load. ncopies = 1
 convolution_vectorized.cpp:60:5: note: create vector_type-pointer variable to type: vector(4) float  vectorizing a pointer ref: *prephitmp_113
-convolution_vectorized.cpp:60:5: note: created vectp_prephitmp.389_131
-convolution_vectorized.cpp:60:5: note: add new stmt: vect__41.390_135 = MEM[(float &)vectp_prephitmp.388_133];
+convolution_vectorized.cpp:60:5: note: created vectp_prephitmp.393_131
+convolution_vectorized.cpp:60:5: note: add new stmt: vect__41.394_135 = MEM[(float &)vectp_prephitmp.392_133];
 convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: _42 = _41 / sum_75;
 
 convolution_vectorized.cpp:60:5: note: transform statement.
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand _41
-convolution_vectorized.cpp:60:5: note: def_stmt: _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note: def_stmt: _41 = *SR.281_91;
 convolution_vectorized.cpp:60:5: note: type of def: internal
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand sum_75
 convolution_vectorized.cpp:60:5: note: def_stmt: sum_75 = PHI <sum_106(17), 0.0(10)>
@@ -1276,17 +1276,17 @@ convolution_vectorized.cpp:60:5: note: type of def: external
 convolution_vectorized.cpp:60:5: note: transform binary/unary operation.
 convolution_vectorized.cpp:60:5: note: vect_get_vec_def_for_operand: _41
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand _41
-convolution_vectorized.cpp:60:5: note: def_stmt: _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note: def_stmt: _41 = *SR.281_91;
 convolution_vectorized.cpp:60:5: note: type of def: internal
-convolution_vectorized.cpp:60:5: note:   def_stmt =  _41 = *SR.277_91;
+convolution_vectorized.cpp:60:5: note:   def_stmt =  _41 = *SR.281_91;
 convolution_vectorized.cpp:60:5: note: vect_get_vec_def_for_operand: sum_75
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand sum_75
 convolution_vectorized.cpp:60:5: note: def_stmt: sum_75 = PHI <sum_106(17), 0.0(10)>
 convolution_vectorized.cpp:60:5: note: type of def: external
 convolution_vectorized.cpp:60:5: note:   def_stmt =  sum_75 = PHI <sum_106(17), 0.0(10)>
 convolution_vectorized.cpp:60:5: note: created new init_stmt: vect_cst__136 = {sum_75, sum_75, sum_75, sum_75};
-convolution_vectorized.cpp:60:5: note: add new stmt: vect__42.391_137 = vect__41.390_135 / vect_cst__136;
-convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: *SR.277_91 = _42;
+convolution_vectorized.cpp:60:5: note: add new stmt: vect__42.395_137 = vect__41.394_135 / vect_cst__136;
+convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: *SR.281_91 = _42;
 
 convolution_vectorized.cpp:60:5: note: transform statement.
 convolution_vectorized.cpp:60:5: note: vect_is_simple_use: operand _42
@@ -1299,18 +1299,18 @@ convolution_vectorized.cpp:60:5: note: def_stmt: _42 = _41 / sum_75;
 convolution_vectorized.cpp:60:5: note: type of def: internal
 convolution_vectorized.cpp:60:5: note:   def_stmt =  _42 = _41 / sum_75;
 convolution_vectorized.cpp:60:5: note: create vector_type-pointer variable to type: vector(4) float  vectorizing a pointer ref: *prephitmp_113
-convolution_vectorized.cpp:60:5: note: created vectp_prephitmp.393_138
-convolution_vectorized.cpp:60:5: note: add new stmt: MEM[(float &)vectp_prephitmp.392_140] = vect__42.391_137;
-convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: _46 = SR.277_91 + 4;
+convolution_vectorized.cpp:60:5: note: created vectp_prephitmp.397_138
+convolution_vectorized.cpp:60:5: note: add new stmt: MEM[(float &)vectp_prephitmp.396_140] = vect__42.395_137;
+convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: _46 = SR.281_91 + 4;
 
-convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: vectp_prephitmp.388_134 = vectp_prephitmp.388_133 + 16;
+convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: vectp_prephitmp.392_134 = vectp_prephitmp.392_133 + 16;
 
-convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: vectp_prephitmp.392_141 = vectp_prephitmp.392_140 + 16;
+convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: vectp_prephitmp.396_141 = vectp_prephitmp.396_140 + 16;
 
 convolution_vectorized.cpp:60:5: note: ------>vectorizing statement: if (_46 != prephitmp_115)
 
 
-loop at convolution_vectorized.cpp:61: if (ivtmp_144 < bnd.385_6)
+loop at convolution_vectorized.cpp:61: if (ivtmp_144 < bnd.389_6)
 
 convolution_vectorized.cpp:60:5: note: LOOP VECTORIZED
 
@@ -1426,43 +1426,43 @@ convolution_vectorized.cpp:62:12: note: === vect_analyze_data_refs ===
 convolution_vectorized.cpp:62:12: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:62:12: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: _151 = *SR.277_146;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: _151 = *SR.281_146;
 vector(4) float
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: *SR.277_146 = _152;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: *SR.281_146 = _152;
 vector(4) float
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_ref_accesses ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access _151 = *SR.277_146;
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access *SR.277_146 = _152;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access _151 = *SR.281_146;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access *SR.281_146 = _152;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not vectorized: no grouped stores in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: _159 = *SR.277_157;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: _159 = *SR.281_157;
 vector(4) float
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: *SR.277_157 = _160;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: *SR.281_157 = _160;
 vector(4) float
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_ref_accesses ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access _159 = *SR.277_157;
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access *SR.277_157 = _160;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access _159 = *SR.281_157;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access *SR.281_157 = _160;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not vectorized: no grouped stores in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: _167 = *SR.277_165;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: _167 = *SR.281_165;
 vector(4) float
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: *SR.277_165 = _168;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: *SR.281_165 = _168;
 vector(4) float
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_ref_accesses ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access _167 = *SR.277_165;
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access *SR.277_165 = _168;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access _167 = *SR.281_165;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access *SR.281_165 = _168;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not vectorized: no grouped stores in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: _84 = *SR.277_97;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: _84 = *SR.281_97;
 vector(4) float
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: *SR.277_97 = _83;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: *SR.281_97 = _83;
 vector(4) float
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_ref_accesses ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access _84 = *SR.277_97;
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access *SR.277_97 = _83;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access _84 = *SR.281_97;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access *SR.281_97 = _83;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not vectorized: no grouped stores in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_refs ===
@@ -1475,44 +1475,44 @@ c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === 
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:61:11: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:61:11: note: not vectorized: no vectype for stmt: vect__41.390_135 = MEM[(float &)vectp_prephitmp.388_133];
+convolution_vectorized.cpp:61:11: note: not vectorized: no vectype for stmt: vect__41.394_135 = MEM[(float &)vectp_prephitmp.392_133];
  scalar_type: vector(4) float
-convolution_vectorized.cpp:61:11: note: not vectorized: no vectype for stmt: MEM[(float &)vectp_prephitmp.392_140] = vect__42.391_137;
+convolution_vectorized.cpp:61:11: note: not vectorized: no vectype for stmt: MEM[(float &)vectp_prephitmp.396_140] = vect__42.395_137;
  scalar_type: vector(4) float
 convolution_vectorized.cpp:61:11: note: === vect_analyze_data_ref_accesses ===
 convolution_vectorized.cpp:61:11: note: not vectorized: no grouped stores in basic block.
 convolution_vectorized.cpp:61:11: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: _50 = *SR.277_1;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: _50 = *SR.281_1;
 vector(4) float
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: *SR.277_1 = _81;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: got vectype for stmt: *SR.281_1 = _81;
 vector(4) float
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_ref_accesses ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access _50 = *SR.277_1;
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access *SR.277_1 = _81;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access _50 = *SR.281_1;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not consecutive access *SR.281_1 = _81;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not vectorized: no grouped stores in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: === vect_analyze_data_refs ===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_iterator.h:799:2: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:60:5: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:60:5: note: got vectype for stmt: _125 = *SR.277_124;
+convolution_vectorized.cpp:60:5: note: got vectype for stmt: _125 = *SR.281_124;
 vector(4) float
-convolution_vectorized.cpp:60:5: note: got vectype for stmt: *SR.277_124 = _91;
+convolution_vectorized.cpp:60:5: note: got vectype for stmt: *SR.281_124 = _91;
 vector(4) float
 convolution_vectorized.cpp:60:5: note: === vect_analyze_data_ref_accesses ===
-convolution_vectorized.cpp:60:5: note: not consecutive access _125 = *SR.277_124;
-convolution_vectorized.cpp:60:5: note: not consecutive access *SR.277_124 = _91;
+convolution_vectorized.cpp:60:5: note: not consecutive access _125 = *SR.281_124;
+convolution_vectorized.cpp:60:5: note: not consecutive access *SR.281_124 = _91;
 convolution_vectorized.cpp:60:5: note: not vectorized: no grouped stores in basic block.
 convolution_vectorized.cpp:60:5: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:60:5: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:60:5: note: got vectype for stmt: _46 = *SR.277_42;
+convolution_vectorized.cpp:60:5: note: got vectype for stmt: _46 = *SR.281_42;
 vector(4) float
-convolution_vectorized.cpp:60:5: note: got vectype for stmt: *SR.277_42 = _49;
+convolution_vectorized.cpp:60:5: note: got vectype for stmt: *SR.281_42 = _49;
 vector(4) float
 convolution_vectorized.cpp:60:5: note: === vect_analyze_data_ref_accesses ===
-convolution_vectorized.cpp:60:5: note: not consecutive access _46 = *SR.277_42;
-convolution_vectorized.cpp:60:5: note: not consecutive access *SR.277_42 = _49;
+convolution_vectorized.cpp:60:5: note: not consecutive access _46 = *SR.281_42;
+convolution_vectorized.cpp:60:5: note: not consecutive access *SR.281_42 = _49;
 convolution_vectorized.cpp:60:5: note: not vectorized: no grouped stores in basic block.
 convolution_vectorized.cpp:60:5: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:60:5: note: ===vect_slp_analyze_bb===
@@ -2674,12 +2674,12 @@ convolution_vectorized.cpp:148:5: note: not vectorized: not enough data-refs in 
 convolution_vectorized.cpp:148:5: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:150:80: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:154:9: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:154:9: note: got vectype for stmt: _21 = MEM[(char * *)argv_20(D) + 8B];
+convolution_vectorized.cpp:154:9: note: got vectype for stmt: _29 = MEM[(char * *)argv_28(D) + 8B];
 vector(4) unsigned int
 convolution_vectorized.cpp:154:9: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:5086:35: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _101 = MEM[(char * *)&D.57100];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _70 = MEM[(char * *)&D.57100];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
@@ -2690,40 +2690,40 @@ convolution_vectorized.cpp:154:5: note: not vectorized: not enough data-refs in 
 convolution_vectorized.cpp:154:5: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:156:59: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:163:17: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:163:17: note: got vectype for stmt: _27 = MEM[(char * *)argv_20(D) + 12B];
+convolution_vectorized.cpp:163:17: note: got vectype for stmt: _34 = MEM[(char * *)argv_28(D) + 12B];
 vector(4) unsigned int
 convolution_vectorized.cpp:163:17: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:163:17: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:63:27: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:63:27: note: got vectype for stmt: _122 = MEM[(char * *)&D.57107];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:63:27: note: got vectype for stmt: _115 = MEM[(char * *)&D.57107];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:63:27: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:63:36: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:63:36: note: got vectype for stmt: _213 = *_212;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:63:36: note: got vectype for stmt: _233 = *_232;
 vector(4) int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:63:36: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:68:62: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:68:62: note: got vectype for stmt: *_214 = 0;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:68:62: note: got vectype for stmt: *_234 = 0;
 vector(4) int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:68:62: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:70:7: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:70:7: note: got vectype for stmt: __endptr.40_203 = __endptr;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:70:7: note: got vectype for stmt: __endptr.44_223 = __endptr;
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:70:7: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:70:7: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:71:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:73:9: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:73:9: note: got vectype for stmt: _205 = *_204;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:73:9: note: got vectype for stmt: _225 = *_224;
 vector(4) int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:73:9: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:73:9: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:35: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:35: note: got vectype for stmt: *_217 = _213;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:35: note: got vectype for stmt: *_237 = _233;
 vector(4) int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:35: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:35: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _93 = MEM[(char * *)&D.57107];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _142 = MEM[(char * *)&D.57107];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
@@ -2734,13 +2734,13 @@ c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===v
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:23: note: === vect_analyze_data_refs ===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:23: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: got vectype for stmt: _220 = *_219;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: got vectype for stmt: _240 = *_239;
 vector(4) int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:35: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:35: note: got vectype for stmt: *_221 = _213;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:35: note: got vectype for stmt: *_241 = _233;
 vector(4) int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:35: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:35: note: ===vect_slp_analyze_bb===
@@ -2758,26 +2758,26 @@ convolution_vectorized.cpp:171:15: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:171:15: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:173:64: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:179:36: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:179:36: note: got vectype for stmt: _34 = MEM[(char * *)argv_20(D) + 4B];
+convolution_vectorized.cpp:179:36: note: got vectype for stmt: _40 = MEM[(char * *)argv_28(D) + 4B];
 vector(4) unsigned int
 convolution_vectorized.cpp:179:36: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:179:36: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:179:36: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _62 = MEM[(char * *)&D.57119];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _103 = MEM[(char * *)&D.57119];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\new_allocator.h:110:9: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: got vectype for stmt: _39 = src.w;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: got vectype for stmt: _45 = src.w;
 vector(4) int
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: got vectype for stmt: dst.w = _39;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: got vectype for stmt: dst.w = _45;
 vector(4) int
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: got vectype for stmt: _41 = src.h;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: got vectype for stmt: _47 = src.h;
 vector(4) int
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: got vectype for stmt: dst.h = _41;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: got vectype for stmt: dst.h = _47;
 vector(4) int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: got vectype for stmt: MEM[(struct _Vector_impl *)&dst + 8B]._M_start = 0B;
 vector(4) unsigned int
@@ -2790,12 +2790,12 @@ c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: Detec
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: Detected interleaving store dst.w and dst.h
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: Detected interleaving store MEM[(struct _Vector_impl *)&dst + 8B]._M_start and MEM[(struct _Vector_impl *)&dst + 8B]._M_finish
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: Detected interleaving store MEM[(struct _Vector_impl *)&dst + 8B]._M_start and MEM[(struct _Vector_impl *)&dst + 8B]._M_end_of_storage
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: Detected interleaving load of size 2 starting with _39 = src.w;
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: Detected interleaving store of size 2 starting with dst.w = _39;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: Detected interleaving load of size 2 starting with _45 = src.w;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: Detected interleaving store of size 2 starting with dst.w = _45;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: Detected interleaving store of size 3 starting with MEM[(struct _Vector_impl *)&dst + 8B]._M_start = 0B;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: === vect_pattern_recog ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: vect_is_simple_use: operand _39
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: def_stmt: _39 = src.w;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: vect_is_simple_use: operand _45
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: def_stmt: _45 = src.w;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: type of def: internal
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: === vect_analyze_slp ===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: Build SLP failed: unrolling required in basic block SLP
@@ -2804,29 +2804,29 @@ c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:170:18: note: ===ve
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\new_allocator.h:104:60: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\new_allocator.h:104:60: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:181:48: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:181:48: note: got vectype for stmt: MEM[(unsigned char * *)&dst + 12B] = _299;
+convolution_vectorized.cpp:181:48: note: got vectype for stmt: MEM[(unsigned char * *)&dst + 12B] = _330;
 vector(4) unsigned int
 convolution_vectorized.cpp:181:48: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:181:48: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:184:51: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:190:22: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:190:22: note: got vectype for stmt: SR.132_33 = MEM[(const struct time_point *)&start];
+convolution_vectorized.cpp:190:22: note: got vectype for stmt: SR.136_53 = MEM[(const struct time_point *)&start];
 vector(2) long long int
-convolution_vectorized.cpp:190:22: note: got vectype for stmt: SR.130_30 = MEM[(const struct time_point *)&end];
+convolution_vectorized.cpp:190:22: note: got vectype for stmt: SR.134_49 = MEM[(const struct time_point *)&end];
 vector(2) long long int
-convolution_vectorized.cpp:190:22: note: got vectype for stmt: _51 = src.w;
+convolution_vectorized.cpp:190:22: note: got vectype for stmt: _59 = src.w;
 vector(4) int
-convolution_vectorized.cpp:190:22: note: got vectype for stmt: _53 = src.h;
+convolution_vectorized.cpp:190:22: note: got vectype for stmt: _61 = src.h;
 vector(4) int
 convolution_vectorized.cpp:190:22: note: === vect_analyze_data_ref_accesses ===
 convolution_vectorized.cpp:190:22: note: Detected interleaving load src.w and src.h
-convolution_vectorized.cpp:190:22: note: Detected interleaving load of size 2 starting with _51 = src.w;
-convolution_vectorized.cpp:190:22: note: not consecutive access SR.132_33 = MEM[(const struct time_point *)&start];
-convolution_vectorized.cpp:190:22: note: not consecutive access SR.130_30 = MEM[(const struct time_point *)&end];
+convolution_vectorized.cpp:190:22: note: Detected interleaving load of size 2 starting with _59 = src.w;
+convolution_vectorized.cpp:190:22: note: not consecutive access SR.136_53 = MEM[(const struct time_point *)&start];
+convolution_vectorized.cpp:190:22: note: not consecutive access SR.134_49 = MEM[(const struct time_point *)&end];
 convolution_vectorized.cpp:190:22: note: not vectorized: no grouped stores in basic block.
 convolution_vectorized.cpp:190:22: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:190:25: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:190:25: note: got vectype for stmt: _58 = MEM[(char * *)argv_20(D) + 16B];
+convolution_vectorized.cpp:190:25: note: got vectype for stmt: _67 = MEM[(char * *)argv_28(D) + 16B];
 vector(4) unsigned int
 convolution_vectorized.cpp:190:25: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:190:25: note: ===vect_slp_analyze_bb===
@@ -2835,7 +2835,7 @@ c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:5086:35: note: ==
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:5086:35: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:5086:35: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _130 = MEM[(char * *)&D.57621];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _33 = MEM[(char * *)&D.57621];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
@@ -2846,13 +2846,13 @@ convolution_vectorized.cpp:190:9: note: not vectorized: not enough data-refs in 
 convolution_vectorized.cpp:190:9: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:190:9: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:192:30: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:192:30: note: got vectype for stmt: _65 = src.h;
+convolution_vectorized.cpp:192:30: note: got vectype for stmt: _74 = src.h;
 vector(4) int
-convolution_vectorized.cpp:192:30: note: got vectype for stmt: _66 = src.w;
+convolution_vectorized.cpp:192:30: note: got vectype for stmt: _75 = src.w;
 vector(4) int
 convolution_vectorized.cpp:192:30: note: === vect_analyze_data_ref_accesses ===
 convolution_vectorized.cpp:192:30: note: Detected interleaving load src.w and src.h
-convolution_vectorized.cpp:192:30: note: Detected interleaving load of size 2 starting with _66 = src.w;
+convolution_vectorized.cpp:192:30: note: Detected interleaving load of size 2 starting with _75 = src.w;
 convolution_vectorized.cpp:192:30: note: not vectorized: no grouped stores in basic block.
 convolution_vectorized.cpp:192:30: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:192:30: note: === vect_analyze_data_refs ===
@@ -2900,19 +2900,21 @@ c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:221:29: note: not vectorized:
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:221:29: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:193:76: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:193:76: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:205:17: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:205:17: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:205:17: note: not vectorized: not enough data-refs in basic block.
-convolution_vectorized.cpp:205:17: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:205:17: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:23: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:205:23: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:205:23: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:23: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:205:23: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:205:23: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:23: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: got vectype for stmt: _76 = src.h;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: got vectype for stmt: _85 = src.h;
 vector(4) int
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: got vectype for stmt: _77 = src.w;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: got vectype for stmt: _86 = src.w;
 vector(4) int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: === vect_analyze_data_ref_accesses ===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: Detected interleaving load src.w and src.h
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: Detected interleaving load of size 2 starting with _77 = src.w;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: Detected interleaving load of size 2 starting with _86 = src.w;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: not vectorized: no grouped stores in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ostream:561:2: note: === vect_analyze_data_refs ===
@@ -2983,33 +2985,59 @@ convolution_vectorized.cpp:202:57: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:202:57: note: === vect_analyze_data_refs ===
 convolution_vectorized.cpp:202:57: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:202:57: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:202:57: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:202:57: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:202:57: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:205:47: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:206:21: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:26: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:205:26: note: got vectype for stmt: _99 = MEM[(char * *)argv_28(D) + 16B];
+vector(4) unsigned int
+convolution_vectorized.cpp:205:26: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:205:26: note: ===vect_slp_analyze_bb===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:5086:35: note: ===vect_slp_analyze_bb===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:5086:35: note: === vect_analyze_data_refs ===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:5086:35: note: not vectorized: not enough data-refs in basic block.
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:5086:35: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _138 = MEM[(char * *)&D.57644];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _148 = MEM[(char * *)&D.57644];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\new_allocator.h:110:9: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:9: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:205:9: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:205:9: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:9: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:9: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:9: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:205:9: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:205:9: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:206:51: note: ===vect_slp_analyze_bb===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _149 = MEM[(char * *)&D.57647];
+vector(4) unsigned int
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\new_allocator.h:110:9: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:206:21: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:206:21: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:206:21: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _137 = kernel.D.56782._M_impl._M_start;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _152 = kernel.D.56782._M_impl._M_start;
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\new_allocator.h:110:9: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _136 = MEM[(struct vector *)&dst + 8B].D.55495._M_impl._M_start;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _151 = MEM[(struct vector *)&dst + 8B].D.55495._M_impl._M_start;
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\new_allocator.h:110:9: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _135 = MEM[(struct vector *)&src + 8B].D.55495._M_impl._M_start;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _150 = MEM[(struct vector *)&src + 8B].D.55495._M_impl._M_start;
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: ===vect_slp_analyze_bb===
@@ -3022,7 +3050,7 @@ convolution_vectorized.cpp:146:5: note: === vect_analyze_data_refs ===
 convolution_vectorized.cpp:146:5: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:146:5: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _139 = MEM[(char * *)&D.57100];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _153 = MEM[(char * *)&D.57100];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
@@ -3032,7 +3060,7 @@ convolution_vectorized.cpp:154:9: note: === vect_analyze_data_refs ===
 convolution_vectorized.cpp:154:9: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:154:9: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _140 = MEM[(char * *)&D.57107];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _154 = MEM[(char * *)&D.57107];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
@@ -3066,7 +3094,7 @@ convolution_vectorized.cpp:165:28: note: === vect_analyze_data_refs ===
 convolution_vectorized.cpp:165:28: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:165:28: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _141 = MEM[(char * *)&D.57119];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _155 = MEM[(char * *)&D.57119];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
@@ -3086,7 +3114,7 @@ convolution_vectorized.cpp:190:25: note: not vectorized: not enough data-refs in
 convolution_vectorized.cpp:190:25: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:190:25: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _142 = MEM[(char * *)&D.57621];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _156 = MEM[(char * *)&D.57621];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
@@ -3101,24 +3129,47 @@ convolution_vectorized.cpp:190:25: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:190:25: note: === vect_analyze_data_refs ===
 convolution_vectorized.cpp:190:25: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:190:25: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:190:25: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:190:25: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:190:25: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:26: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:205:26: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:205:26: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:26: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _143 = MEM[(char * *)&D.57644];
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _157 = MEM[(char * *)&D.57644];
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\new_allocator.h:110:9: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:205:17: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:205:17: note: not vectorized: not enough data-refs in basic block.
-convolution_vectorized.cpp:205:17: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:205:17: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:205:17: note: not vectorized: not enough data-refs in basic block.
-convolution_vectorized.cpp:205:17: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:205:17: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:205:17: note: not vectorized: not enough data-refs in basic block.
-convolution_vectorized.cpp:205:17: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:26: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:205:26: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:205:26: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:26: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:205:26: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:205:26: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:205:26: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:205:26: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:205:26: note: ===vect_slp_analyze_bb===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: === vect_analyze_data_refs ===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: got vectype for stmt: _158 = MEM[(char * *)&D.57647];
+vector(4) unsigned int
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: not vectorized: not enough data-refs in basic block.
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\basic_string.h:180:2: note: ===vect_slp_analyze_bb===
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\new_allocator.h:110:9: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:206:21: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:206:21: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:206:21: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:206:21: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:206:21: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:206:21: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:206:21: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:206:21: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:206:21: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _144 = kernel.D.56782._M_impl._M_start;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _159 = kernel.D.56782._M_impl._M_start;
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: ===vect_slp_analyze_bb===
@@ -3134,7 +3185,7 @@ c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:427:33: note: === v
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:427:33: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:427:33: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _145 = MEM[(struct vector *)&dst + 8B].D.55495._M_impl._M_start;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _160 = MEM[(struct vector *)&dst + 8B].D.55495._M_impl._M_start;
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: ===vect_slp_analyze_bb===
@@ -3150,7 +3201,7 @@ convolution_vectorized.cpp:13:8: note: === vect_analyze_data_refs ===
 convolution_vectorized.cpp:13:8: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:13:8: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _146 = MEM[(struct vector *)&src + 8B].D.55495._M_impl._M_start;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: got vectype for stmt: _161 = MEM[(struct vector *)&src + 8B].D.55495._M_impl._M_start;
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_vector.h:177:2: note: ===vect_slp_analyze_bb===
@@ -3173,50 +3224,50 @@ convolution_vectorized.cpp:146:5: note: ===vect_slp_analyze_bb===
 convolution_vectorized.cpp:146:5: note: === vect_analyze_data_refs ===
 convolution_vectorized.cpp:146:5: note: not vectorized: not enough data-refs in basic block.
 convolution_vectorized.cpp:146:5: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:207:29: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:207:29: note: not vectorized: not enough data-refs in basic block.
-convolution_vectorized.cpp:209:29: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:209:29: note: got vectype for stmt: _111 = MEM[(const struct exception *)e.39_110]._vptr.exception;
+convolution_vectorized.cpp:208:29: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:208:29: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:210:29: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:210:29: note: got vectype for stmt: _124 = MEM[(const struct exception *)e.43_123]._vptr.exception;
 vector(4) unsigned int
-convolution_vectorized.cpp:209:29: note: got vectype for stmt: _112 = MEM[(int (*__vtbl_ptr_type) () *)_111 + 8B];
+convolution_vectorized.cpp:210:29: note: got vectype for stmt: _125 = MEM[(int (*__vtbl_ptr_type) () *)_124 + 8B];
 vector(4) unsigned int
-convolution_vectorized.cpp:209:29: note: === vect_analyze_data_ref_accesses ===
-convolution_vectorized.cpp:209:29: note: not consecutive access _111 = MEM[(const struct exception *)e.39_110]._vptr.exception;
-convolution_vectorized.cpp:209:29: note: not consecutive access _112 = MEM[(int (*__vtbl_ptr_type) () *)_111 + 8B];
-convolution_vectorized.cpp:209:29: note: not vectorized: no grouped stores in basic block.
-convolution_vectorized.cpp:209:29: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:209:33: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:209:33: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:209:33: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:209:33: note: not vectorized: not enough data-refs in basic block.
-convolution_vectorized.cpp:209:33: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:209:33: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:209:33: note: not vectorized: not enough data-refs in basic block.
-convolution_vectorized.cpp:209:33: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:207:29: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:207:29: note: not vectorized: not enough data-refs in basic block.
-convolution_vectorized.cpp:207:29: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:207:29: note: not vectorized: not enough data-refs in basic block.
-convolution_vectorized.cpp:207:29: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:210:29: note: === vect_analyze_data_ref_accesses ===
+convolution_vectorized.cpp:210:29: note: not consecutive access _124 = MEM[(const struct exception *)e.43_123]._vptr.exception;
+convolution_vectorized.cpp:210:29: note: not consecutive access _125 = MEM[(int (*__vtbl_ptr_type) () *)_124 + 8B];
+convolution_vectorized.cpp:210:29: note: not vectorized: no grouped stores in basic block.
+convolution_vectorized.cpp:210:29: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:210:33: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:210:33: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:210:33: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:210:33: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:210:33: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:210:33: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:210:33: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:210:33: note: ===vect_slp_analyze_bb===
+convolution_vectorized.cpp:208:29: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:208:29: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:208:29: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:208:29: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:208:29: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:76:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:76:2: note: === vect_analyze_data_refs ===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:76:2: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:76:2: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: got vectype for stmt: _216 = *_215;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: got vectype for stmt: _236 = *_235;
 vector(4) int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: not vectorized: not enough data-refs in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\ext\string_conversions.h:64:19: note: ===vect_slp_analyze_bb===
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: === vect_analyze_data_refs ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: got vectype for stmt: MEM[(struct _Vector_base *)&dst + 8B]._M_impl._M_start = _223;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: got vectype for stmt: MEM[(struct _Vector_base *)&dst + 8B]._M_impl._M_start = _243;
 vector(4) unsigned int
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: got vectype for stmt: MEM[(struct _Vector_base *)&dst + 8B]._M_impl._M_end_of_storage = _284;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: got vectype for stmt: MEM[(struct _Vector_base *)&dst + 8B]._M_impl._M_end_of_storage = _308;
 vector(4) unsigned int
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: === vect_analyze_data_ref_accesses ===
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: not consecutive access MEM[(struct _Vector_base *)&dst + 8B]._M_impl._M_start = _223;
-c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: not consecutive access MEM[(struct _Vector_base *)&dst + 8B]._M_impl._M_end_of_storage = _284;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: not consecutive access MEM[(struct _Vector_base *)&dst + 8B]._M_impl._M_start = _243;
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: not consecutive access MEM[(struct _Vector_base *)&dst + 8B]._M_impl._M_end_of_storage = _308;
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: not vectorized: no grouped stores in basic block.
 c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\bits\stl_algobase.h:707:2: note: ===vect_slp_analyze_bb===
-convolution_vectorized.cpp:212:1: note: === vect_analyze_data_refs ===
-convolution_vectorized.cpp:212:1: note: not vectorized: not enough data-refs in basic block.
+convolution_vectorized.cpp:213:1: note: === vect_analyze_data_refs ===
+convolution_vectorized.cpp:213:1: note: not vectorized: not enough data-refs in basic block.

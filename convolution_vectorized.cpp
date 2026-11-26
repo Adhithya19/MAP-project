@@ -202,7 +202,8 @@ int main(int argc, char **argv)
             cout << "\nThroughput : " << mp << " MP/s\n";
         }
 
-        writePGM("output_vectorized.pgm", dst);
+        if (argc <= 4 || string(argv[4]) != "csv")
+            writePGM("output_vectorized.pgm", dst);
     }
     catch (const exception &e)
     {

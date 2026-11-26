@@ -107,7 +107,7 @@ int main(int argc, char **argv)
 
     if (argc > 4 && string(argv[4]) == "csv")
     {
-        cout << src.w << "," << src.h << ",separable,"
+        cout << src.w << "," << src.h << ",gaussian,"
              << k << "," << omp_get_max_threads()
              << "," << ms << "," << throughput << "\n";
     }
@@ -121,7 +121,8 @@ int main(int argc, char **argv)
         cout << "\nThroughput : " << throughput << " MP/s\n";
     }
 
-    writePGM("output_separable.pgm", dst);
+    if (argc <= 4 || string(argv[4]) != "csv")
+        writePGM("output_separable.pgm", dst);
 
     return 0;
 }

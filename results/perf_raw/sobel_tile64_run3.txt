@@ -1,0 +1,9 @@
+Command: /usr/lib/linux-tools/6.8.0-151-generic/perf stat -x, -e cache-references,cache-misses -- /tmp/map_perf_tiled_6dsdqbkj/sobel_tiled /mnt/c/Users/adhit/Desktop/College/sem7/MAP/map_project/pgm/size_16mp.pgm 64 csv
+Exit code: 0
+
+--- program stdout ---
+4000,4000,sobel,3,64,8,17.9062,893.543
+
+--- perf stat stderr ---
+551409,,cache-references:u,126353946,100.00,,
+524563,,cache-misses:u,126353946,100.00,95.13,of all cache refs

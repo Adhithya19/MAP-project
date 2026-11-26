@@ -197,7 +197,8 @@ int main(int argc, char *argv[])
         cout << "Throughput : " << throughput << " MP/s\n";
     }
 
-    writePGM("output.pgm", dst);
+    if (argc <= 4 || string(argv[4]) != "csv")
+        writePGM("output.pgm", dst);
 
     return 0;
 }

@@ -1,229 +1,245 @@
-import pandas as pd
+from pathlib import Path
+
 import matplotlib.pyplot as plt
-import os
-
-os.makedirs("charts", exist_ok=True)
+import pandas as pd
 
 
-def read_csv(file):
-    df = pd.read_csv(file)
-    df.columns = df.columns.str.strip()
-    return df
+ROOT = Path(__file__).resolve().parent
+RESULTS = ROOT / "results"
+CHARTS = ROOT / "charts" / "gaussian"
+REFERENCE_SIZE_MP = 16
+CHARTS.mkdir(parents=True, exist_ok=True)
 
 
-# 1. Image size vs MP/s
-df = read_csv("results/image_size.csv")
-image_size_mp = df["width"] * df["height"] / 1e6
+def read_csv(name):
+    frame = pd.read_csv(RESULTS / name)
+    frame.columns = frame.columns.str.strip()
+    frame["image_mp"] = frame["width"] * frame["height"] / 1e6
+    return frame
+
+
+def rows_at_size(frame, size_mp):
+    return frame[frame["image_mp"].round().astype(int) == size_mp]
+
+
+def only_row(frame, description):
+    if len(frame) != 1:
+        raise ValueError(f"Expected one row for {description}, found {len(frame)}")
+    return frame.iloc[0]
+
+
+sequential = read_csv("sequential.csv")
+openmp = read_csv("openmp.csv")
+tiled = read_csv("tiled.csv")
+separable = read_csv("separable.csv")
+vectorized = read_csv("vectorized.csv")
+pthreads = read_csv("pthreads.csv")
+
+gaussian_sequential = sequential[sequential["filter"] == "gaussian"]
+gaussian_sizes = gaussian_sequential[
+    gaussian_sequential["kernel"] == 3
+].sort_values("image_mp")
 
 plt.figure()
-plt.plot(image_size_mp, df["mp_s"], marker="o")
+plt.plot(gaussian_sizes["image_mp"], gaussian_sizes["mp_s"], marker="o")
 plt.xlabel("Image Size (MP)")
 plt.ylabel("Throughput (MP/s)")
-plt.title("Sequential Convolution: Image Size vs Throughput")
-plt.xticks(image_size_mp)
+plt.title("Sequential Gaussian 3x3: Image Size vs Throughput")
+plt.xticks(gaussian_sizes["image_mp"])
 plt.grid(True)
 plt.tight_layout()
-plt.savefig("charts/image_size_vs_mps.png", dpi=300)
+plt.savefig(CHARTS / "image_size_vs_mps.png", dpi=300)
 plt.close()
 
 
-# 2. Kernel size vs MP/s
-df = read_csv("results/sequential.csv")
-g = df[df["filter"] == "gaussian"]
-vectorized = read_csv("results/vectorized.csv")
-vectorized_kernels = vectorized[vectorized["threads"] == 8]
+one_mp_sequential = gaussian_sequential[
+    gaussian_sequential["image_mp"].round().astype(int) == 1
+].sort_values("kernel")
+one_mp_separable = separable[
+    (separable["image_mp"].round().astype(int) == 1)
+].sort_values("kernel")
+one_mp_vectorized = vectorized[
+    (vectorized["image_mp"].round().astype(int) == 1)
+    & (vectorized["threads"] == 8)
+].sort_values("kernel")
 
 plt.figure()
-plt.plot(g["kernel"], g["mp_s"], marker="o", label="Sequential")
 plt.plot(
-    vectorized_kernels["kernel"],
-    vectorized_kernels["mp_s"],
+    one_mp_sequential["kernel"],
+    one_mp_sequential["mp_s"],
     marker="o",
-    label="OpenMP + SIMD (8 threads)"
+    label="Sequential",
+)
+plt.plot(
+    one_mp_separable["kernel"],
+    one_mp_separable["mp_s"],
+    marker="o",
+    label="Separable",
+)
+plt.plot(
+    one_mp_vectorized["kernel"],
+    one_mp_vectorized["mp_s"],
+    marker="o",
+    label="OpenMP + SSE2 (8 threads)",
 )
 plt.xlabel("Kernel Size")
 plt.ylabel("Throughput (MP/s)")
-plt.title("Gaussian Convolution: Sequential vs OpenMP SIMD")
-plt.xticks(g["kernel"])
+plt.title("Gaussian Convolution: Throughput by Kernel Size (1 MP)")
+plt.xticks([3, 7, 15])
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
-plt.savefig("charts/kernel_size_vs_mps.png", dpi=300)
+plt.savefig(CHARTS / "kernel_size_vs_mps.png", dpi=300)
 plt.close()
 
 
-# 3. OpenMP static vs dynamic
-df = read_csv("results/openmp.csv")
-vectorized = read_csv("results/vectorized.csv")
-
+openmp_reference = rows_at_size(openmp, REFERENCE_SIZE_MP)
+vectorized_reference = rows_at_size(vectorized, REFERENCE_SIZE_MP)
 plt.figure()
-
-for schedule in ["static", "dynamic"]:
-    d = df[df["schedule"] == schedule]
+for schedule in ("static", "dynamic"):
+    data = openmp_reference[
+        openmp_reference["schedule"] == schedule
+    ].sort_values("threads")
     plt.plot(
-        d["threads"],
-        d["mp_s"],
+        data["threads"],
+        data["mp_s"],
         marker="o",
-        label=schedule.capitalize()
+        label=schedule.capitalize(),
     )
-
-vectorized_7 = vectorized[vectorized["kernel"] == 7].sort_values("threads")
+simd_data = vectorized_reference.sort_values("threads")
 plt.plot(
-    vectorized_7["threads"],
-    vectorized_7["mp_s"],
+    simd_data["threads"],
+    simd_data["mp_s"],
     marker="o",
-    label="OpenMP + SIMD"
+    label="OpenMP + SSE2",
 )
-
 plt.xlabel("Threads")
 plt.ylabel("Throughput (MP/s)")
-plt.title("OpenMP Scheduling and SIMD Throughput")
+plt.title(f"OpenMP Scheduling and SIMD Throughput ({REFERENCE_SIZE_MP} MP, Gaussian 3x3)")
 plt.xticks([1, 2, 4, 8])
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
-plt.savefig("charts/openmp_static_dynamic.png", dpi=300)
+plt.savefig(CHARTS / "openmp_static_dynamic.png", dpi=300)
 plt.close()
 
 
-# 4. Speedup vs threads
-seq = read_csv("results/sequential.csv")
-baseline = seq[
-    (seq["filter"] == "gaussian") &
-    (seq["kernel"] == 7)
-]["time_ms"].iloc[0]
-
+baseline_time = only_row(
+    rows_at_size(gaussian_sizes, REFERENCE_SIZE_MP),
+    "sequential Gaussian 3x3 baseline",
+)["time_ms"]
 plt.figure()
-
-for schedule in ["static", "dynamic"]:
-    d = df[df["schedule"] == schedule]
+for schedule in ("static", "dynamic"):
+    data = openmp_reference[
+        openmp_reference["schedule"] == schedule
+    ].sort_values("threads")
     plt.plot(
-        d["threads"],
-        baseline / d["time_ms"],
+        data["threads"],
+        baseline_time / data["time_ms"],
         marker="o",
-        label=f"OpenMP {schedule.capitalize()}"
+        label=f"OpenMP {schedule.capitalize()}",
     )
-
 plt.plot(
-    vectorized_7["threads"],
-    baseline / vectorized_7["time_ms"],
+    simd_data["threads"],
+    baseline_time / simd_data["time_ms"],
     marker="o",
-    label="OpenMP + SIMD"
+    label="OpenMP + SSE2",
 )
-
-p = read_csv("results/pthreads.csv")
-
+pthread_data = rows_at_size(pthreads, REFERENCE_SIZE_MP).sort_values("threads")
 plt.plot(
-    p["threads"],
-    baseline / p["time_ms"],
+    pthread_data["threads"],
+    baseline_time / pthread_data["time_ms"],
     marker="o",
-    label="Pthreads"
+    label="Pthreads",
 )
-
 plt.xlabel("Threads")
 plt.ylabel("Speedup")
-plt.title("Speedup vs Number of Threads")
+plt.title("Speedup vs Number of Threads (Gaussian 3x3, 16 MP)")
 plt.xticks([1, 2, 4, 8])
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
-plt.savefig("charts/speedup_vs_threads.png", dpi=300)
+plt.savefig(CHARTS / "speedup_vs_threads.png", dpi=300)
 plt.close()
 
 
-# 5. Tile size vs MP/s
-df = read_csv("results/tiled.csv")
-
+tiled_reference = rows_at_size(tiled, REFERENCE_SIZE_MP).sort_values("tile")
 plt.figure()
-plt.plot(df["tile"], df["mp_s"], marker="o")
+plt.plot(tiled_reference["tile"], tiled_reference["mp_s"], marker="o")
 plt.xlabel("Tile Size")
 plt.ylabel("Throughput (MP/s)")
-plt.title("Tiled Convolution: Tile Size vs Throughput")
-plt.xticks(df["tile"])
+plt.title(f"Tiled Gaussian 3x3: Tile Size vs Throughput ({REFERENCE_SIZE_MP} MP)")
+plt.xticks([8, 16, 32, 64, 128])
 plt.grid(True)
 plt.tight_layout()
-plt.savefig("charts/tile_size_vs_mps.png", dpi=300)
+plt.savefig(CHARTS / "tile_size_vs_mps.png", dpi=300)
 plt.close()
 
 
-# 6. Overall comparison
-seq = read_csv("results/sequential.csv")
-omp = read_csv("results/openmp.csv")
-pth = read_csv("results/pthreads.csv")
-sep = read_csv("results/separable.csv")
-vectorized = read_csv("results/vectorized.csv")
-
-seq7 = seq[
-    (seq["filter"] == "gaussian") &
-    (seq["kernel"] == 7)
-]["mp_s"].iloc[0]
-
-omp_static = omp[
-    (omp["schedule"] == "static") &
-    (omp["threads"] == 8)
-]["mp_s"].iloc[0]
-
-omp_dynamic = omp[
-    (omp["schedule"] == "dynamic") &
-    (omp["threads"] == 8)
-]["mp_s"].iloc[0]
-
-pth8 = pth[pth["threads"] == 8]["mp_s"].iloc[0]
-
-sep7 = sep[sep["kernel"] == 7]["mp_s"].iloc[0]
-vectorized8 = vectorized[
-    (vectorized["kernel"] == 7) &
-    (vectorized["threads"] == 8)
-]["mp_s"].iloc[0]
+sequential_rate = only_row(
+    rows_at_size(gaussian_sizes, REFERENCE_SIZE_MP),
+    "sequential Gaussian 3x3 comparison",
+)["mp_s"]
+static_rate = only_row(
+    openmp_reference[
+        (openmp_reference["schedule"] == "static")
+        & (openmp_reference["threads"] == 8)
+    ],
+    "8-thread static OpenMP",
+)["mp_s"]
+dynamic_rate = only_row(
+    openmp_reference[
+        (openmp_reference["schedule"] == "dynamic")
+        & (openmp_reference["threads"] == 8)
+    ],
+    "8-thread dynamic OpenMP",
+)["mp_s"]
+simd_rate = only_row(
+    vectorized_reference[vectorized_reference["threads"] == 8],
+    "8-thread SSE2",
+)["mp_s"]
+tiled_rate = only_row(
+    tiled_reference[tiled_reference["tile"] == 128],
+    "128-pixel tile",
+)["mp_s"]
+pthread_rate = only_row(
+    pthread_data[pthread_data["threads"] == 8],
+    "8-thread Pthreads",
+)["mp_s"]
+separable_rate = only_row(
+    rows_at_size(separable, REFERENCE_SIZE_MP)[
+        rows_at_size(separable, REFERENCE_SIZE_MP)["kernel"] == 3
+    ],
+    "separable Gaussian 3x3",
+)["mp_s"]
 
 methods = [
     "Sequential",
     "OpenMP Static",
     "OpenMP Dynamic",
-    "OpenMP + SIMD",
+    "OpenMP + SSE2",
+    "Tiled 128",
     "Pthreads",
-    "Separable"
+    "Separable",
 ]
-
-values = [
-    seq7,
-    omp_static,
-    omp_dynamic,
-    vectorized8,
-    pth8,
-    sep7
+rates = [
+    sequential_rate,
+    static_rate,
+    dynamic_rate,
+    simd_rate,
+    tiled_rate,
+    pthread_rate,
+    separable_rate,
 ]
-
 plt.figure()
-plt.bar(methods, values)
+plt.bar(methods, rates)
+plt.xlabel("Implementation (parallel methods use 8 threads)")
 plt.ylabel("Throughput (MP/s)")
-plt.title("7×7 Gaussian Convolution Performance")
+plt.title("3x3 Gaussian Convolution Performance (16 MP)")
 plt.xticks(rotation=20)
 plt.grid(axis="y")
 plt.tight_layout()
-plt.savefig("charts/overall_comparison.png", dpi=300)
+plt.savefig(CHARTS / "overall_comparison.png", dpi=300)
 plt.close()
 
-
-print("Charts generated successfully.")
-print("Saved in: charts/")
-
-# -----------------------------
-# 7. Cache Miss Rate vs Tile Size
-# -----------------------------
-
-tile_sizes = [8, 16, 32, 64, 128]
-cache_miss_rate = [53.37, 50.15, 48.33, 47.42, 47.44]
-
-plt.figure()
-plt.plot(tile_sizes, cache_miss_rate, marker="o")
-plt.xlabel("Tile Size")
-plt.ylabel("Cache Miss Rate (%)")
-plt.title("Cache Miss Rate vs Tile Size")
-plt.xticks(tile_sizes)
-plt.grid(True)
-plt.tight_layout()
-plt.savefig("charts/cache_miss_vs_tile.png", dpi=300)
-plt.close()
-
-print("Cache miss chart generated.")
+print(f"Gaussian charts generated in {CHARTS}")

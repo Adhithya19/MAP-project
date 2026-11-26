@@ -163,7 +163,8 @@ int main(int argc, char **argv)
         cout << "\nThroughput : " << throughput << " MP/s\n";
     }
 
-    writePGM("output_pthreads.pgm", dst);
+    if (argc <= 5 || string(argv[5]) != "csv")
+        writePGM("output_pthreads.pgm", dst);
 
     return 0;
 }

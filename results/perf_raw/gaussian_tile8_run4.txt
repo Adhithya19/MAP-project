@@ -1,0 +1,9 @@
+Command: /usr/lib/linux-tools/6.8.0-151-generic/perf stat -x, -e cache-references,cache-misses -- /tmp/map_perf_tiled_6dsdqbkj/convolution_tiled /mnt/c/Users/adhit/Desktop/College/sem7/MAP/map_project/pgm/size_16mp.pgm gaussian 3 8 csv
+Exit code: 0
+
+--- program stdout ---
+4000,4000,gaussian,3,8,8,93.4854,171.15
+
+--- perf stat stderr ---
+670453,,cache-references:u,722498832,100.00,,
+385681,,cache-misses:u,722498832,100.00,57.53,of all cache refs
